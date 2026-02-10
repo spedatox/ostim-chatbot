@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSTİM Teknik Üniversitesi - Akıllı Asistan</title>
+    <meta name="description" content="OSTİM Teknik Üniversitesi hakkında sorularınızı yanıtlayan yapay zeka asistanı.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Google+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <button class="new-chat-btn" id="clearBtn" title="Yeni sohbet">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                    <span>Yeni sohbet</span>
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <button class="sidebar-item active" id="sourcesBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="16" x2="12" y2="12" />
+                        <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                    <span>Taranan Kaynaklar</span>
+                </button>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-brand">
+                    <div class="brand-dot"></div>
+                    <span>Firecrawl RAG ile güçlendirilmiştir</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <button class="topbar-menu" id="menuBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <div class="topbar-title">
+                    <span class="model-name">OSTİM Asistan</span>
+                    <svg class="sparkle" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                    </svg>
+                </div>
+                <div class="topbar-right"></div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="chat-container" id="chatArea">
+                <!-- Welcome -->
+                <div class="welcome" id="welcome">
+                    <div class="welcome-greeting">
+                        <h1><span class="gradient-text">Merhaba,</span></h1>
+                        <h1 class="welcome-sub">Size nasıl yardımcı olabilirim?</h1>
+                    </div>
+                    <p class="welcome-desc">OSTİM Teknik Üniversitesi hakkında merak ettiğiniz her şeyi sorabilirsiniz.
+                    </p>
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" data-question="Hangi lisans programları mevcut?">
+                            <div class="suggestion-icon">🎓</div>
+                            <span>Hangi lisans programları mevcut?</span>
+                        </button>
+                        <button class="suggestion-card" data-question="Üniversiteye nasıl başvuru yapabilirim?">
+                            <div class="suggestion-icon">📝</div>
+                            <span>Üniversiteye nasıl başvuru yapabilirim?</span>
+                        </button>
+                        <button class="suggestion-card" data-question="Yurt ve barınma imkanları neler?">
+                            <div class="suggestion-icon">🏠</div>
+                            <span>Yurt ve barınma imkanları neler?</span>
+                        </button>
+                        <button class="suggestion-card" data-question="Akademik takvim hakkında bilgi ver">
+                            <div class="suggestion-icon">📅</div>
+                            <span>Akademik takvim hakkında bilgi ver</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="messages" id="messages"></div>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="input-bar">
+                <form class="input-form" id="chatForm">
+                    <div class="input-pill">
+                        <input type="text" id="questionInput" placeholder="Bir soru sorun..." autocomplete="off"
+                            autofocus>
+                        <button type="submit" class="send-btn" id="sendBtn" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+                <p class="disclaimer">Yanıtlar yalnızca üniversitenin resmi web sitesi verilerine dayanmaktadır.</p>
+            </div>
+        </main>
+
+        <!-- Sources Modal -->
+        <div class="modal-backdrop" id="sourcesModal">
+            <div class="modal-panel">
+                <div class="modal-header">
+                    <h3>Taranan Kaynaklar</h3>
+                    <button class="modal-close" id="closeModal">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body" id="sourcesList">
+                    <p class="modal-loading">Yükleniyor...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.so
+.env
+venv/
+env/
+.idea/
+.vscode/
+data/
+node_modules/
+.DS_Store
+sitemap_analysis.txt
