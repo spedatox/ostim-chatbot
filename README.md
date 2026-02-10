@@ -1,10 +1,9 @@
-# OSTİM Technical University — AI Assistant 🤖🎓
+# OSTİM Technical University — RAG AI Assistant 🤖🎓
 
 A comprehensive RAG (Retrieval-Augmented Generation) chatbot for OSTİM Technical University, capable of **crawling the university website**, **understanding complex queries**, and providing **accurate, cited answers** — including real-time data from announcements and calendars.
 
 Built with **FastAPI**, **Firecrawl (Self-Hosted)**, **ChromaDB**, and **OpenAI**.
 
-![OSTİM AI Assistant](https://ostimteknik.edu.tr/images/ostim-logo.png) *(Replace with actual screenshot)*
 
 ## ✨ Key Features
 
